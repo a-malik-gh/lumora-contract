@@ -5,3 +5,8 @@ edition = "2021"
 
 [dependencies]
 soroban-sdk = { workspace = true }
+
+[features]
+# See campaign/Cargo.toml - sdk 20.x macros emit cfg(feature="testutils")
+# into crates invoking them, so each crate needs this passthrough.
+testutils = ["soroban-sdk/testutils"]

@@ -12,7 +12,7 @@
 
 use soroban_sdk::{Address, Env};
 
-use crate::{CampaignData, ContractStatus, DataKey, DonorRecord, MilestoneData};
+use crate::{CampaignData, DataKey, DonorRecord, MilestoneData};
 use common::AssetInfo;
 
 pub fn has_campaign_data(env: &Env) -> bool {
@@ -57,16 +57,6 @@ pub fn set_admin(env: &Env, admin: &Address) {
 
 pub fn get_admin(env: &Env) -> Option<Address> {
     env.storage().persistent().get(&DataKey::Admin)
-}
-
-pub fn set_contract_status(env: &Env, status: ContractStatus) {
-    env.storage()
-        .persistent()
-        .set(&DataKey::ContractStatus, &status);
-}
-
-pub fn get_contract_status(env: &Env) -> Option<ContractStatus> {
-    env.storage().persistent().get(&DataKey::ContractStatus)
 }
 
 /// Sets the locked state to prevent concurrent modifications.
@@ -141,6 +131,13 @@ pub fn set_donor_data(env: &Env, donor: &Address, data: &DonorRecord) {
 
 pub fn get_donor_data(env: &Env, donor: &Address) -> Option<DonorRecord> {
     env.storage().temporary().get(&donor_key(donor.clone()))
+}
+
+/// Removes the donor's record entirely after a successful refund.
+/// Clearing (rather than zeroing) keeps ledger entries minimal and makes a
+/// subsequent refund request fail cleanly with `NoRefundAvailable`.
+pub fn remove_donor_data(env: &Env, donor: &Address) {
+    env.storage().temporary().remove(&donor_key(donor.clone()));
 }
 
 pub fn set_xlm_token(env: &Env, address: &Address) {
