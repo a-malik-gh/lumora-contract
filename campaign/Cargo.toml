@@ -9,6 +9,7 @@ common = { path = "../common" }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
+common = { path = "../common", features = ["testutils"] }
 
 [lib]
 crate-type = ["cdylib"]
@@ -18,4 +19,4 @@ crate-type = ["cdylib"]
 # crate invokes its macros. rustc's `unexpected_cfgs` lint checks that against
 # *this* crate's declared features, not soroban-sdk's, so without this the
 # `-D warnings` clippy/build step fails on every #[contracttype]/#[contract].
-testutils = ["soroban-sdk/testutils"]
+testutils = ["soroban-sdk/testutils", "common/testutils"]
