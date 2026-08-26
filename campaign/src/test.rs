@@ -13,7 +13,6 @@ fn desc_hash(env: &Env, bytes: [u8; 32]) -> BytesN<32> {
     BytesN::from_array(env, &bytes)
 }
 
-
 /// Registers a standalone token contract, wires it as the campaign's Native
 /// (XLM) asset, and funds `donor` so donation transfers can succeed.
 fn deploy_and_fund_xlm(env: &Env, donor: &Address) -> Address {
@@ -24,6 +23,7 @@ fn deploy_and_fund_xlm(env: &Env, donor: &Address) -> Address {
     token_id
 }
 
+#[allow(dead_code)]
 fn assert_campaign_data_equal(a: &CampaignData, b: &CampaignData) {
     assert_eq!(a.creator, b.creator, "creator mismatch");
     assert_eq!(a.goal_amount, b.goal_amount, "goal_amount mismatch");
@@ -48,6 +48,7 @@ fn assert_campaign_data_equal(a: &CampaignData, b: &CampaignData) {
     );
 }
 
+#[allow(dead_code)]
 fn assert_milestone_data_equal(a: &MilestoneData, b: &MilestoneData) {
     assert_eq!(a.index, b.index, "index mismatch");
     assert_eq!(a.target_amount, b.target_amount, "target_amount mismatch");
@@ -578,7 +579,7 @@ fn test_unauthorized_donor_cannot_donate() {
     let env = Env::default();
     env.mock_all_auths();
     let contract_id = env.register_contract(None, Campaign);
-    let client = CampaignClient::new(&env, &contract_id);
+    let _client = CampaignClient::new(&env, &contract_id);
 
     // Donating before the campaign has been initialized must be rejected.
     let unauthorized_donor = Address::generate(&env);
@@ -782,7 +783,7 @@ fn test_refund_window_boundary_at_expiration() {
     client.cancel_campaign();
 
     // Get cancellation time
-    let campaign_data = client.get_campaign_info();
+    let _campaign_data = client.get_campaign_info();
     let cancel_time = env.ledger().timestamp();
 
     // Test refund exactly at window boundary (should succeed)
@@ -1253,5 +1254,3 @@ fn test_no_refund_after_milestone_released() {
     let result = client.try_request_refund(&donor);
     assert_eq!(result, Err(Ok(Error::CampaignNotActive)));
 }
-
-
